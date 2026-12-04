@@ -861,6 +861,7 @@ const PRODUTOS=[
          'O vínculo entre vocês e o desafio da relação',
          'O que você precisa em um relacionamento',
          'Os lugares onde esse encontro tende a acontecer'],
+  link:'https://pay.hotmart.com/E108790721V', rotulo:'Quero esta leitura', checkout:true, entrega:'Pronta em até 1 hora · PDF',
   msg:'Oi! Quero a leitura Alma Gêmea 💜'},
 
  {nome:'Matriz dos Talentos', preco:'R$ 29,90', cor:'#4E8C6A',
@@ -941,9 +942,9 @@ function cartao(p){
       '<ul>'+p.itens.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+
       '<div class="rodape">'+
         '<p class="preco">'+p.preco+'</p>'+
-        '<p class="entrega">'+(externo?'Atendimento pelo parceiro':'Pronta em 1 a 2 dias · PDF')+'</p>'+
+        '<p class="entrega">'+(p.entrega||(externo?'Atendimento pelo parceiro':'Pronta em 1 a 2 dias · PDF'))+'</p>'+
         '<a class="cta buy" href="'+href+'" target="_blank" rel="noopener">'+rotulo+
-          (externo?'<span class="externo">↗</span>':'')+'</a>'+
+          (externo&&!p.checkout?'<span class="externo">↗</span>':'')+'</a>'+
         (p.parceiro?'<p class="parceiro">'+p.parceiro+'</p>':'')+
       '</div>'+
     '</div></article>';
