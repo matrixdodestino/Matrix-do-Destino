@@ -5808,7 +5808,7 @@ p,li{letter-spacing:0;}
 .combo h3{text-transform:none; font-family:"EB Garamond",serif !important; font-style:italic !important; color:var(--violet) !important; font-size:26px !important;}
 .combo .por{color:var(--violet) !important; font-family:"EB Garamond",serif !important; font-style:italic;}
 .combo .eco{color:var(--rose) !important;}
-.combo li:before{background:var(--gold) !important;}
+.combo li:before{content:"" !important; width:6px; height:6px; top:.62em; background:var(--gold) !important; transform:rotate(45deg);}
 .cv-mestre{background:var(--violet) !important;}
 .cv-num{color:var(--violet) !important;}
 
@@ -5881,6 +5881,16 @@ p,li{letter-spacing:0;}
 .tb-err:empty{display:none}
 @media (max-width:640px){.tb-pares{grid-template-columns:1fr} .tb-e{padding:0; text-align:center; font-size:28px}}
 </style>
+<style id="combos-faixa">
+.cp-sec .sec-title{color:#F1EADB !important;}
+.cp-sec .sec-title em,.cp-sec .sec-title .acento{color:#E7C9C4 !important;}
+.cp-sec .sec-eyebrow{color:#E7C9C4 !important;}
+.cp-sec .sub,.cp-sec .combos-lede{color:rgba(233,226,210,.88) !important;}
+.cp-sec .combos{margin:0 !important; padding:0 !important; border:0 !important;}
+.cp-sec .combo-grid{margin-top:34px;}
+#cpRelay{display:none !important;}
+#cpResult{max-width:860px; margin-left:auto; margin-right:auto;}
+</style>
 </head>
 <body>
 
@@ -5890,7 +5900,7 @@ p,li{letter-spacing:0;}
     <nav>
       <a href="#calculadora" class="opcional">Calculadora</a>
       <a href="#comofunciona" class="opcional">Como funciona</a>
-      <a href="#compatibilidade" class="opcional">Compatibilidade</a>
+      <a href="#combos" class="opcional">Combos</a>
       <a href="#catalogo">Leituras</a>
       <a href="#ponto-estelar" class="opcional pe-nav">✦ Ponto Estelar</a>
       <a href="#" class="nav-cta" id="navCta" target="_blank" rel="noopener">Falar comigo</a>
@@ -5950,6 +5960,38 @@ p,li{letter-spacing:0;}
     <p class="hint">Cada número acima é um arcano. Abaixo, o que eles dizem sobre você.</p>
     <div class="leitura" id="leitura"></div>
   </div>
+
+  <div id="cpRelay" hidden><div class="cp-form" id="cpBox">
+      <div class="cp-pares">
+        <div class="cp-pessoa">
+          <p class="cp-quem">Você</p>
+          <div class="field"><label for="cpan">Nome (opcional)</label><input type="text" id="cpan" placeholder="seu primeiro nome" autocomplete="off"></div>
+          <div class="cp-datas">
+            <div class="field"><label for="cpad">Dia</label><select id="cpad"></select></div>
+            <div class="field"><label for="cpam">Mês</label><select id="cpam"></select></div>
+            <div class="field"><label for="cpay">Ano</label><select id="cpay"></select></div>
+          </div>
+        </div>
+        <span class="cp-e" aria-hidden="true">&amp;</span>
+        <div class="cp-pessoa">
+          <p class="cp-quem">A outra pessoa</p>
+          <div class="field"><label for="cpbn">Nome (opcional)</label><input type="text" id="cpbn" placeholder="o primeiro nome" autocomplete="off"></div>
+          <div class="cp-datas">
+            <div class="field"><label for="cpbd">Dia</label><select id="cpbd"></select></div>
+            <div class="field"><label for="cpbm">Mês</label><select id="cpbm"></select></div>
+            <div class="field"><label for="cpby">Ano</label><select id="cpby"></select></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn" id="cpGo" type="button">Ver a compatibilidade</button>
+      <p class="err" id="cpErr"></p>
+      <div class="confianca">
+        <span><i></i>Cálculo gratuito</span>
+        <span><i></i>Sem cadastro</span>
+        <span><i></i>Resultado na hora</span>
+      </div>
+    </div></div>
+  <div id="cpResult" aria-live="polite"></div>
 
   <!-- ============ O QUE É ============ -->
   <section class="sec" id="sobre">
@@ -6029,43 +6071,13 @@ p,li{letter-spacing:0;}
   </section>
 
   <!-- ============ COMPATIBILIDADE ============ -->
-  <section class="sec cp-sec" id="compatibilidade">
+  <section class="sec cp-sec" id="combos">
     <div class="sec-head">
-      <p class="sec-eyebrow">Calculadora do casal · gratuita</p>
-      <h2 class="sec-title">A <span class="acento">compatibilidade</span> de vocês</h2>
-      <p class="sub">Duas datas de nascimento formam um terceiro mapa: a matriz da própria relação. Coloque as duas e veja a energia no centro do vínculo, por que vocês se cruzaram e o karma que cada pessoa traz.</p>
+      <p class="sec-eyebrow">Mais de uma leitura</p>
+      <h2 class="sec-title">Combinações</h2>
+      <p class="sub">Leituras que conversam entre si, com desconto quando vêm juntas.</p>
     </div>
-    <div class="cp-form" id="cpBox">
-      <div class="cp-pares">
-        <div class="cp-pessoa">
-          <p class="cp-quem">Você</p>
-          <div class="field"><label for="cpan">Nome (opcional)</label><input type="text" id="cpan" placeholder="seu primeiro nome" autocomplete="off"></div>
-          <div class="cp-datas">
-            <div class="field"><label for="cpad">Dia</label><select id="cpad"></select></div>
-            <div class="field"><label for="cpam">Mês</label><select id="cpam"></select></div>
-            <div class="field"><label for="cpay">Ano</label><select id="cpay"></select></div>
-          </div>
-        </div>
-        <span class="cp-e" aria-hidden="true">&amp;</span>
-        <div class="cp-pessoa">
-          <p class="cp-quem">A outra pessoa</p>
-          <div class="field"><label for="cpbn">Nome (opcional)</label><input type="text" id="cpbn" placeholder="o primeiro nome" autocomplete="off"></div>
-          <div class="cp-datas">
-            <div class="field"><label for="cpbd">Dia</label><select id="cpbd"></select></div>
-            <div class="field"><label for="cpbm">Mês</label><select id="cpbm"></select></div>
-            <div class="field"><label for="cpby">Ano</label><select id="cpby"></select></div>
-          </div>
-        </div>
-      </div>
-      <button class="btn" id="cpGo" type="button">Ver a compatibilidade</button>
-      <p class="err" id="cpErr"></p>
-      <div class="confianca">
-        <span><i></i>Cálculo gratuito</span>
-        <span><i></i>Sem cadastro</span>
-        <span><i></i>Resultado na hora</span>
-      </div>
-    </div>
-    <div id="cpResult" aria-live="polite"></div>
+    <div class="grade" id="comboGrid"></div>
   </section>
 
   <!-- ============ CATÁLOGO ============ -->
@@ -7794,14 +7806,7 @@ function renderGuia(){
   </section>
 
   <!-- ============ COMBINAÇÕES ============ -->
-  <section class="sec" id="combos">
-    <div class="sec-head">
-      <p class="sec-eyebrow">Mais de uma leitura</p>
-      <h2 class="sec-title">Combinações</h2>
-      <p class="sub">Leituras que conversam entre si, com desconto quando vêm juntas.</p>
-    </div>
-    <div class="grade" id="comboGrid"></div>
-  </section>
+  
 
   <!-- ============ OUTROS SERVIÇOS ============ -->
   <section class="sec" id="outros">
